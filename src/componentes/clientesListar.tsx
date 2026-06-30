@@ -25,14 +25,14 @@ export default function ClienteListar(){
             onClick={() => {
                 console.log('teste')
                 navigate(`/adicionar`)
-            }
+                }
             }
             className="border-gray-700 bg-blue-700 hover:bg-blue-900 text-white py-2 px-4 rounded transition-colors cursor-pointer">
                 Adicionar cliente
             </button>
         </div>
 
-        <div className='max-w-7xl mx-auto'>
+        <div className='max-auto mx-auto'>
 
                 
             <div className='bg-white rounded-xl shadow overflow-hidden'>
@@ -40,7 +40,7 @@ export default function ClienteListar(){
                 <table className='w-full text-sm text-left text-gray-600'>
                     <thead className='bg-gray-100 text-gray-700 uppercase text-xs'>
                         <tr className="border-b-2 border-gray-300">
-                        <th className="px-3 py-2]">Nome</th>
+                        <th className="px-3 py-2">Nome</th>
                         <th className="px-3 py-2">CPF</th>
                         <th className="px-3 py-2">Telefone</th>
                         <th className="px-3 py-2">Status</th>
@@ -55,7 +55,7 @@ export default function ClienteListar(){
                             <td className="px-3 py-2">{cliente.cpf_cnpj}</td>
                             <td className="px-3 py-2">{cliente.telefone}</td>
                             <td className="px-3 py-2">{cliente.status}</td>
-                            <td className="px-3 py-2">
+                            <td className="px-3 py-2 text-center">
                                 <button
                                     onClick={() => 
                                         navigate(`/processos/${cliente.id}`)
