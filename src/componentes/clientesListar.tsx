@@ -37,7 +37,7 @@ export default function ClientesPage() {
   
 
  return(
-    <div className='min-h-screen bg-gray-50 p-8'>
+    <div className='min-h-screen bg-gray-80 p-8'>
         <div className='px-4 py-4'>    
             <button 
             onClick={() => {

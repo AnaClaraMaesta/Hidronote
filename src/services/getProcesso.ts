@@ -5,16 +5,20 @@ import type { ApiResponse } from '../types/api.types';
 
 const getProcesso = Router();
 
-getProcesso.get('/processos/:clientId', async(req: Request, res: Response) => {
+getProcesso.get('/:clienteId', async(req: Request, res: Response) => {
     const {clienteId} = req.params;
+
+    console.log('cliente id', clienteId);
 
     try{
         const { rows } = await pool.query<Processo>(`
         SELECT
             p.*,
+            row_to_json(c) AS clientes,
             row_to_json(i) AS interessados,
             row_to_json(po) AS poco
         FROM processo p
+        LEFT JOIN clientes c ON c.id = p.id_cliente
         LEFT JOIN interessados i ON i.id = p.id_interessado
         LEFT JOIN poco po ON po.id = p.id_poco
         WHERE p.id_cliente = $1 

@@ -18,5 +18,6 @@ export type Processo = Database['public']['Tables']['processo']['Row'] & {
         coordenada_y: number,
         profundidade_m: number,
         id_cliente: number,
-    } | null
+    } | null,
+    clientes: Cliente | null
 };

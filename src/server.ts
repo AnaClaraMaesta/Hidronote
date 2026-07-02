@@ -8,6 +8,8 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/clientes', getCliente);
-app.use('/processos/:clienteId', getProcesso)
+app.use('/processos', getProcesso)
 
-app.listen(3001, () => console.log('http://localhost:3001'));
+app.listen(3001, () => console.log('http://localhost:3001/'));
+
+export default app;
